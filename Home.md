@@ -42,19 +42,19 @@ haos events to be introduced against a service.
 
 To start Apocalypse in web server mode
 
-    $ ./doomsday start server --network <network-name>
+    $ ./doom start server --network <network-name>
 
 This command would download ubuntu:trusty image and dhoomakethu/apocalypse:latest and start the container running web server. The web server could be accessed @ http://localhost:5555 or http://<HOSTIO>:5
 555.
 
 The default port 5555 could be changed to any other value by passing optional argument --port to the command
 
-    $ ./doomsday start server --port 5678 --network <network-name>
+    $ ./doom start server --port 5678 --network <network-name>
 
 Apocalypse rely on docker network in which docker containers are running to identify the services , the default network assumed is "bridge" , in any case where docker containers are run with a different
 network , the same needs to be passed as part of the command line with --network arg
 
-    $ ./doomsday start server --network some_other_network_name
+    $ ./doom start server --network some_other_network_name
 
 
 ![server](https://github.com/dhoomakethu/apocalypse/blob/master/Screen%20Shot%202016-09-01%20at%2022.09.43.png)
@@ -63,21 +63,21 @@ network , the same needs to be passed as part of the command line with --network
 In this mode , random chaos events are generated at a specified time interval against a service ,which could be chosen randomly or could be selected before hand.
 To start Twister in CLI mode with default values
 
-    $ ./doomsday start chaos
+    $ ./doom start chaos
 
 This would run all the Choas events against randomly choosen service every 30second.
 To run only selected event group, run
 
-    $ ./doomsday start chaos --run-network-choas | --run-generic-choas | --run-resource-chaos
+    $ ./doom start chaos --run-network-choas | --run-generic-choas | --run-resource-chaos
 
 Or to run events of choice, run
 
-    $ ./doomsday start chaos --events <space seperated events to run>
+    $ ./doom start chaos --events <space seperated events to run>
 
 The chaos events could also be configured using a config file . E,g config file could be found here
 
-    $ ./doomsday start chaos --config <absolute path to config file>
+    $ ./doom start chaos --config <absolute path to config file>
 
 To stop the Chaos, run
 
-    $ ./doomsday stop
+    $ ./doom stop
